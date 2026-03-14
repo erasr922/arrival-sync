@@ -1,1 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Arrival Sync</title>
+<style>
+body{font-family:Arial;padding:30px;}
+input,button{padding:8px;margin:5px;}
+table{border-collapse:collapse;margin-top:20px;}
+td,th{border:1px solid #ccc;padding:8px;}
+</style>
+</head>
 
+<body>
+
+<h2>Arrival Sync</h2>
+
+Arrival Time (mm:ss):
+<input id="arrival" placeholder="10:00">
+
+<br><br>
+
+Travel Time (mm:ss):
+<input id="travel">
+<button onclick="add()">Add</button>
+
+<ul id="list"></ul>
+
+<button onclick="calc()">Calculate</button>
+
+<table id="results"></table>
+
+<script>
+
+let times=[]
+
+function toSeconds(t){
+let p=t.split(":")
+return parseInt(p[0])*60+parseInt(p[1])
+}
+
+function toTime(s){
+let m=Math.floor(s/60)
+let sec=s%60
+return String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0")
+}
+
+function add(){
+let v=document.getElementById("travel").value
+times.push(v)
+
+let li=document.createElement("li")
+li.innerText=v
+list.appendChild(li)
+
+travel.value=""
+}
+
+function calc(){
+
+let arrival=toSeconds(document.getElementById("arrival").value)
+
+let results=times.map(t=>{
+let sec=toSeconds(t)
+return {travel:t, depart:arrival-sec}
+})
+
+results.sort((a,b)=>a.depart-b.depart)
+
+let html="<tr><th>Travel</th><th>Start</th></tr>"
+
+results.forEach(r=>{
+html+=`<tr><td>${r.travel}</td><td>${toTime(r.depart)}</td></tr>`
+})
+
+document.getElementById("results").innerHTML=html
+}
+
+</script>
+
+</body>
+</html>
